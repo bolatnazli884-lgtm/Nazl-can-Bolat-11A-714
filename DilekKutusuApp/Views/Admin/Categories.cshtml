@@ -1,0 +1,43 @@
+@model IEnumerable<DilekKutusuApp.Models.Category>
+
+@{
+    ViewData["Title"] = "Kategoriler (Yönetim)";
+}
+
+<h2 class="mb-4">Kategori Yönetimi</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Yeni Kategori Ekle</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="CreateCategory" method="post">
+                    <div class="input-group">
+                        <input type="text" name="name" class="form-control" placeholder="Kategori Adı" required />
+                        <button type="submit" class="btn btn-success">Ekle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Kategori Adı</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var cat in Model)
+                {
+                    <tr>
+                        <td>@cat.Id</td>
+                        <td>@cat.Name</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

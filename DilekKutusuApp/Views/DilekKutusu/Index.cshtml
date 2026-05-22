@@ -1,0 +1,53 @@
+@model IEnumerable<DilekKutusuApp.Models.ComplaintWish>
+
+@{
+    ViewData["Title"] = "Dilek ve Şikayetlerim";
+}
+
+<h2 class="mb-4">Dilek ve Şikayetlerim</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Yeni Dilek/Şikayet Ekle</a>
+</p>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@item.Title</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">
+                        Kategori: @item.Category?.Name | 
+                        Tarih: @item.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+                    </h6>
+                    <p class="card-text">@item.Description</p>
+                    
+                    @if (item.IsApproved)
+                    {
+                        <span class="badge bg-success">Onaylandı</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Bekliyor</span>
+                    }
+                </div>
+                @if (item.AdminResponses != null && item.AdminResponses.Any())
+                {
+                    <div class="card-footer bg-light">
+                        <h6 class="text-primary">İdare Yanıtları:</h6>
+                        <ul class="list-unstyled mb-0">
+                            @foreach(var resp in item.AdminResponses)
+                            {
+                                <li class="small border-bottom pb-2 mb-2">
+                                    <strong>@resp.RespondedDate.ToString("dd.MM.yyyy HH:mm")</strong>: <br/>
+                                    @resp.ResponseText
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

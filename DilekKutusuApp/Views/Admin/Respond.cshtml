@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Yanıtla";
+}
+
+<h2 class="mb-4">Dilek/Şikayet Yanıtla</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Respond" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" name="complaintWishId" value="@ViewBag.WishId" />
+            
+            <div class="mb-3">
+                <label for="responseText" class="form-label">Yanıtınız</label>
+                <textarea id="responseText" name="responseText" class="form-control" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Yanıtı Gönder</button>
+            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div>

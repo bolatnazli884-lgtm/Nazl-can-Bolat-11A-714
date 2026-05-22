@@ -1,0 +1,57 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <h1 class="display-4 fw-bold mb-4" style="background: linear-gradient(90deg, #4f46e5, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Okulunuzun Sesi Olun!
+            </h1>
+            <p class="lead text-muted mb-4">
+                Eğitimden sosyal aktivitelere, bina şartlarından yeni fikirlere kadar... Okulumuz için düşündüğün her şeyi idareye doğrudan ve güvenle ilet. Sesini duyur, değişimin bir parçası ol!
+            </p>
+            <div class="d-flex gap-3">
+                <a asp-controller="DilekKutusu" asp-action="Create" class="btn btn-primary btn-lg px-4 py-3 shadow-sm">
+                    Yeni Dilek / İtiraf Ekle
+                </a>
+                @if (!User.Identity?.IsAuthenticated ?? true)
+                {
+                    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-secondary btn-lg px-4 py-3">
+                        Kayıt Ol
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-6 text-center">
+            <div class="p-5 rounded-4 shadow-lg" style="background: linear-gradient(135deg, #e0e7ff 0%, #fae8ff 100%);">
+                <h3 class="fw-bold mb-3 text-dark">Şikayet Değil, Gelişim!</h3>
+                <p class="text-secondary mb-0">Burada yazılan her fikir idare tarafından özenle okunup değerlendirilmektedir. Eğitimi hep birlikte güzelleştireceğiz.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-5">
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center border-0 shadow-sm bg-white">
+                <div class="fs-1 mb-3">🔒</div>
+                <h4 class="fw-bold">Güvenli ve Gizli</h4>
+                <p class="text-muted">İtiraflarınız veya dilekleriniz sadece okul idaresi tarafından görülür ve dikkatle incelenir.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center border-0 shadow-sm bg-white">
+                <div class="fs-1 mb-3">⚡</div>
+                <h4 class="fw-bold">Hızlı Geri Bildirim</h4>
+                <p class="text-muted">İletilen konular hızlıca değerlendirilir ve yetkililer tarafından size sistem üzerinden yanıt verilir.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center border-0 shadow-sm bg-white">
+                <div class="fs-1 mb-3">🎯</div>
+                <h4 class="fw-bold">Ortak Karar</h4>
+                <p class="text-muted">Hepimizin ortak yaşam alanı olan okulumuzu daha iyi hale getirmek için senin fikirlerine ihtiyacımız var.</p>
+            </div>
+        </div>
+    </div>
+</div>
